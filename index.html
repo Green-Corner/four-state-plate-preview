@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASU License Plate Preview</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="builder">
+    <div class="workspace">
+      <section class="controls" aria-label="Plate settings">
+        <fieldset>
+          <legend>Choose a state</legend>
+          <div class="state-options">
+            <label class="state-option">
+              <input type="radio" name="state" value="arizona" checked>
+              <span>Arizona</span>
+            </label>
+            <label class="state-option">
+              <input type="radio" name="state" value="maryland">
+              <span>Maryland</span>
+            </label>
+            <label class="state-option">
+              <input type="radio" name="state" value="texas">
+              <span>Texas</span>
+            </label>
+            <label class="state-option">
+              <input type="radio" name="state" value="pennsylvania">
+              <span>Pennsylvania</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="number-field">
+          <label for="plate-number">Plate number</label>
+          <input id="plate-number" type="text" value="5PARKY" maxlength="6"
+            autocapitalize="characters" autocomplete="off" spellcheck="false"
+            aria-describedby="plate-hint">
+          <p id="plate-hint">Up to 6 letters or numbers.</p>
+        </div>
+        <noscript>Enable JavaScript to change the plate preview.</noscript>
+      </section>
+
+      <figure id="preview" class="preview" role="img" aria-label="Arizona license plate preview: 5PARKY">
+        <div class="plate">
+          <img id="plate-art" class="plate-art" src="./assets/arizona.png" alt="" draggable="false">
+          <svg id="plate-letters" class="plate-letters" viewBox="0 0 600 288" aria-hidden="true" focusable="false">
+            <g id="plate-captions"></g>
+            <g id="plate-characters">
+              <text></text>
+              <text></text>
+              <text></text>
+            </g>
+          </svg>
+        </div>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

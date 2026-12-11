@@ -1,0 +1,227 @@
+@font-face {
+  font-family: "Oswald";
+  src: url("./assets/fonts/oswald.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0041-005A;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./assets/fonts/barlow-condensed.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0041-005A;
+}
+
+@font-face {
+  font-family: "Teko";
+  src: url("./assets/fonts/teko.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0041-005A;
+}
+
+@font-face {
+  font-family: "Saira Extra Condensed";
+  src: url("./assets/fonts/saira-extra-condensed-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+0041-005A;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #271d1d;
+  --maroon: #8c1d40;
+  --wine: #571128;
+  --gold: #ffc627;
+  --line: #ded2c9;
+  font-family: Arial, sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: white;
+}
+
+.builder {
+  max-width: 66rem;
+  margin-inline: auto;
+  padding: clamp(0.875rem, 3vw, 2rem);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.25fr);
+  border: 1px solid var(--maroon);
+  border-radius: 0.875rem;
+  overflow: hidden;
+}
+
+.controls {
+  background: var(--gold);
+  display: grid;
+  align-content: center;
+  gap: 1.125rem;
+  padding: clamp(0.875rem, 2.8vw, 1.4rem);
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend,
+.number-field label {
+  display: block;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.state-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.state-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.state-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.state-option span {
+  display: grid;
+  place-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.38rem;
+  background: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.state-option:hover span {
+  border-color: var(--maroon);
+}
+
+.state-option input:checked + span {
+  border-color: var(--maroon);
+  background: var(--maroon);
+  color: white;
+}
+
+.state-option input:focus-visible + span,
+#plate-number:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+
+#plate-number {
+  width: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.38rem;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.16em;
+}
+
+#plate-hint {
+  margin: 0.4rem 0 0;
+  color: #685957;
+  font-size: 0.8125rem;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  margin: 0;
+  border-inline-start: 1px solid var(--maroon);
+  padding: clamp(1.15rem, 4.75vw, 3rem);
+  background: white;
+}
+
+.plate {
+  position: relative;
+  width: min(100%, 35rem);
+  aspect-ratio: 600 / 288;
+  filter: drop-shadow(0 0.5rem 0.6rem #4e2b2a33);
+}
+
+.plate-art,
+.plate-letters {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.plate-art {
+  border-radius: 4% / 8%;
+}
+
+.plate-letters {
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+#plate-characters[data-state="arizona"] {
+  font-family: "Oswald", Arial, sans-serif;
+  font-weight: 600;
+}
+
+#plate-characters[data-state="maryland"] {
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-weight: 600;
+}
+
+#plate-characters[data-state="texas"] {
+  font-family: "Teko", Arial, sans-serif;
+  font-weight: 500;
+}
+
+#plate-characters[data-state="pennsylvania"] {
+  font-family: "Saira Extra Condensed", Arial, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: slashed-zero;
+}
+
+@media (max-width: 38rem) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--maroon);
+    padding: 1.125rem;
+  }
+
+  .plate {
+    max-width: 26rem;
+  }
+}
