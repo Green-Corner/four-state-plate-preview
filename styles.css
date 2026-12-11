@@ -50,12 +50,6 @@ body {
   background: white;
 }
 
-.builder {
-  max-width: 66rem;
-  margin-inline: auto;
-  padding: clamp(0.875rem, 3vw, 2rem);
-}
-
 .workspace {
   display: grid;
   grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.25fr);
@@ -160,7 +154,7 @@ legend,
   min-width: 0;
   margin: 0;
   border-inline-start: 1px solid var(--maroon);
-  padding: clamp(1.15rem, 4.75vw, 3rem);
+  padding: clamp(0.75rem, 2vw, 1.25rem);
   background: white;
 }
 
@@ -218,7 +212,6 @@ legend,
   .preview {
     border-inline-start: 0;
     border-block-start: 1px solid var(--maroon);
-    padding: 1.125rem;
   }
 
   .plate {
